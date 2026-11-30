@@ -1,0 +1,48 @@
+{
+  "checked": "2026-11-30T17:35:35+08:00",
+  "cycle": {
+    "start": "2026-11-07",
+    "end": "2026-12-07"
+  },
+  "projects": [
+    {
+      "name": "Studio Office",
+      "department": "management",
+      "owner": "賈維斯",
+      "members": [
+        "千空"
+      ],
+      "state": "看板功能驗收",
+      "next": "核對手機版專案卡與日曆",
+      "updated": "2026-11-30T17:35:35+08:00",
+      "progress": 80,
+      "version": {
+        "name": "v3.2",
+        "started": "2026-11-30T17:35:35+08:00",
+        "weeklyReferenceTokens": 10000,
+        "weeklyReferencePoints": 1,
+        "tokenLimit": 400000,
+        "fiveHourThreshold": 60
+      },
+      "tokens": 688000,
+      "dailyTokens": {
+        "2026-11-30": 185000,
+        "2026-11-29": 94000,
+        "2026-11-28": 42000,
+        "2026-11-27": 265000,
+        "2026-11-26": 102000
+      },
+      "versionTokens": 185000,
+      "steps": [
+        {
+          "title": "建立專案卡與用量日曆",
+          "state": "done"
+        },
+        {
+          "title": "驗收手機版",
+          "state": "pending"
+        }
+      ]
+    }
+  ]
+}

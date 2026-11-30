@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Office</title>
+<link rel="stylesheet" href="./office.css">
+<script src="./office.js" defer></script>
+</head>
+<body>
+<main>
+<header class="masthead">
+  <h1>STUDIO <span>OFFICE</span></h1>
+  <p>公開展示版 · 專案進度、用量與預算為示範資料</p>
+  <nav aria-label="看板導覽"><a href="#projects-section">專案進度</a><a href="#usage-section">帳號額度</a></nav>
+  <button id="refresh" type="button">↻ 重新整理</button>
+</header>
+<section class="panel" aria-labelledby="office-title">
+  <div class="section-head"><h2 id="office-title">辦公室</h2><span>管理層 × 開發團隊</span></div>
+  <div class="room" id="room" aria-label="開放式像素辦公室">
+    <div class="wall" aria-hidden="true"><div class="window"></div><div class="board">專案協作<span></span></div><div class="window"></div></div>
+    <div class="plant plant-left" aria-hidden="true"></div><div class="plant plant-right" aria-hidden="true"></div>
+    <div class="desk seat-west" aria-hidden="true"><div class="monitor"></div><div class="paper"></div></div>
+    <div class="desk seat-center" aria-hidden="true"><div class="monitor"></div><div class="paper"></div></div>
+    <div class="desk seat-east" aria-hidden="true"><div class="monitor"></div><div class="paper"></div></div>
+    <div class="actor seat-west" id="jarvis"><canvas width="32" height="32" role="img" aria-label="賈維斯"></canvas></div>
+    <div class="actor seat-center" id="senku"><canvas width="32" height="32" role="img" aria-label="千空"></canvas></div>
+    <div class="actor seat-east" id="thor"><canvas width="32" height="32" role="img" aria-label="胖肚子索爾"></canvas></div>
+    <div id="speech" class="speech" hidden></div>
+  </div>
+  <div class="office-roster">
+    <div><strong>賈維斯</strong><small>總 PM</small></div>
+    <div><strong>千空</strong><small>開發團隊</small></div>
+    <div><strong>胖肚子索爾</strong><small>資方</small></div>
+  </div>
+  <div class="conversation"><h3>辦公室動態</h3><p id="conversation-empty">正在讀取專案回報</p><ol id="conversation" aria-live="polite" aria-relevant="additions"></ol></div>
+</section>
+<div class="dashboard">
+  <section class="panel" id="projects-section" aria-labelledby="projects-title">
+    <div class="section-head"><h2 id="projects-title">專案進度</h2><div class="pager" aria-label="切換專案">
+      <button id="previous-project" type="button" aria-label="上一個專案" disabled>‹</button>
+      <button id="next-project" type="button" aria-label="下一個專案" disabled>›</button>
+    </div></div>
+    <p class="section-note" id="project-notice" role="status">正在讀取專案回報</p>
+    <div id="projects"></div>
+    <p class="section-note">用量取自公開展示資料。今日與本週依台北時間結算，週從每月 7 日起每七天一段。本期指訂閱週期。百分比為各專案用量占對應的 Studio Office 預算。API 費用依專案回報、按幣別統計。</p>
+  </section>
+  <section class="panel" id="usage-section" aria-labelledby="usage-title">
+    <div class="section-head"><h2 id="usage-title">帳號額度</h2><span id="plan">Codex CLI</span></div>
+    <p class="section-note" id="notice" role="status">正在讀取官方額度</p>
+    <div id="usage"></div>
+    <p id="usage-reference" class="section-note"></p>
+    <div class="section-note" id="quota-plan">
+      <h3>Studio Office 用量預算</h3>
+      <p id="budget-total">正在讀取本期規劃預算</p>
+      <div id="budget-status" aria-live="polite"></div>
+      <h3 id="calendar-title">訂閱週期用量日曆</h3>
+      <p>來源為公開展示資料（台北時間）。點選日期或週次查看用量與預算。</p>
+      <div id="usage-calendar" aria-labelledby="calendar-title"></div>
+      <p id="calendar-detail" aria-live="polite"></p>
+      <p id="version-status" aria-live="polite"></p>
+    </div>
+    <p id="credits" class="section-note">點數：未知</p>
+    <div class="section-note"><h3>訂閱統計週期</h3><p id="cycle">待更新</p><a href="https://chatgpt.com/settings/usage?tab=overview">官方使用情況 ↗</a></div>
+  </section>
+</div>
+<div class="dashboard">
+  <section class="panel" aria-labelledby="decisions-title">
+    <div class="section-head"><h2 id="decisions-title">待決事項</h2></div>
+    <div id="decisions" class="report-list"><p>正在讀取專案回報</p></div>
+  </section>
+  <section class="panel" aria-labelledby="handoffs-title">
+    <div class="section-head"><h2 id="handoffs-title">團隊交棒</h2></div>
+    <div class="report-controls">
+      <label>檢視 <select id="handoff-order"><option value="time">依時間</option><option value="project">依專案</option></select></label>
+      <label>角色 <select id="handoff-role"><option value="">全部</option></select></label>
+    </div>
+    <div id="handoffs" class="report-list"><p>正在讀取專案回報</p></div>
+  </section>
+</div>
+<section class="panel costs-panel" aria-labelledby="costs-title">
+  <div class="section-head"><h2 id="costs-title">外接 API 費用</h2></div>
+  <div id="costs" class="report-list"><p>正在讀取專案回報</p></div>
+</section>
+</main>
+</body>
+</html>
